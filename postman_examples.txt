@@ -1,0 +1,129 @@
+Postman Examples for Social Media API
+
+Base URL:
+http://localhost:5000
+
+1) REGISTER USER
+POST /api/auth/register
+Headers:
+  Content-Type: application/json
+Body:
+{
+  "name": "Alice Johnson",
+  "email": "alice@gmail.com",
+  "password": "secure123",
+  "bio": "Travel enthusiast & photographer",
+  "avatar": "https://i.pravatar.cc/150?img=1"
+}
+
+2) LOGIN USER
+POST /api/auth/login
+Headers:
+  Content-Type: application/json
+Body:
+{
+  "email": "alice@gmail.com",
+  "password": "secure123"
+}
+
+3) GET CURRENT USER PROFILE
+GET /api/users/me
+Headers:
+  Authorization: Bearer <token>
+
+4) UPDATE PROFILE
+PUT /api/users/me
+Headers:
+  Authorization: Bearer <token>
+  Content-Type: application/json
+Body:
+{
+  "name": "Alice Updated",
+  "bio": "Photographer | Traveler | Coffee lover",
+  "avatar": "https://i.pravatar.cc/150?img=2"
+}
+
+5) CREATE POST
+POST /api/posts
+Headers:
+  Authorization: Bearer <token>
+  Content-Type: application/json
+Body:
+{
+  "content": "Just watched the sunset at the beach! 🌅 Amazing experience!",
+  "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
+  "tags": ["sunset", "beach", "nature", "travel"]
+}
+
+6) GET ALL POSTS
+GET /api/posts
+Headers:
+  Authorization: Bearer <token>
+
+7) GET POST BY ID
+GET /api/posts/{postId}
+Headers:
+  Authorization: Bearer <token>
+
+8) UPDATE POST
+PUT /api/posts/{postId}
+Headers:
+  Authorization: Bearer <token>
+  Content-Type: application/json
+Body:
+{
+  "content": "Beautiful sunset at the beach! One of the best experiences! 🌅✨",
+  "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
+  "tags": ["sunset", "beach", "nature", "travel", "beautiful"]
+}
+
+9) DELETE POST
+DELETE /api/posts/{postId}
+Headers:
+  Authorization: Bearer <token>
+
+10) LIKE POST
+POST /api/likes/{postId}
+Headers:
+  Authorization: Bearer <token>
+
+11) UNLIKE POST
+DELETE /api/likes/{postId}
+Headers:
+  Authorization: Bearer <token>
+
+12) GET LIKES FOR POST
+GET /api/likes/{postId}
+Headers:
+  Authorization: Bearer <token>
+
+13) CREATE COMMENT
+POST /api/comments
+Headers:
+  Authorization: Bearer <token>
+  Content-Type: application/json
+Body:
+{
+  "text": "Wow! This is absolutely stunning! 😍",
+  "postId": "{postId}"
+}
+
+14) GET COMMENTS FOR POST
+GET /api/comments/post/{postId}
+Headers:
+  Authorization: Bearer <token>
+
+15) DELETE COMMENT
+DELETE /api/comments/{commentId}
+Headers:
+  Authorization: Bearer <token>
+
+16) DELETE USER
+DELETE /api/users/me
+Headers:
+  Authorization: Bearer <token>
+
+Postman Tips:
+- Use an environment variable for baseUrl: http://localhost:5000
+- Save the JWT token and reuse it in the Authorization header
+- Replace {postId} and {commentId} with actual IDs returned from responses
